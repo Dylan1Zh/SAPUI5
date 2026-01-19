@@ -1,0 +1,48 @@
+<mvc:View controllerName="myui5app.controller.ApprovalTasks"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="page" title="审批任务">
+        <content>
+            <Table id="approvalTable" items="{/approvalTasks}" growing="true">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="待审批任务列表"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="员工姓名"/>
+                    </Column>
+                    <Column>
+                        <Text text="请求类型"/>
+                    </Column>
+                    <Column>
+                        <Text text="申请日期"/>
+                    </Column>
+                    <Column>
+                        <Text text="优先级"/>
+                    </Column>
+                    <Column>
+                        <Text text="状态"/>
+                    </Column>
+                    <Column>
+                        <Text text="操作"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <Text text="{employeeName}"/>
+                        <Text text="{requestType}"/>
+                        <Text text="{requestDate}"/>
+                        <ObjectStatus text="{priority}" state="{= ${priority} === 'High' ? 'Error' : 'Warning'}"/>
+                        <ObjectStatus text="{status}" state="Warning"/>
+                        <HBox>
+                            <Button text="批准" type="Accept" press="onApprove" class="sapUiTinyMarginEnd"/>
+                            <Button text="拒绝" type="Reject" press="onReject"/>
+                        </HBox>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,82 @@
+_schema-version: "3.2"
+ID: ztest_project
+version: 0.0.1
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install
+        - npm run build:workspaces
+modules:
+  - name: ztest_project-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: ztest_project-auth
+      - name: ztest_project-html-repo-host
+      - name: ztest_project-destination-service
+        parameters:
+          content-target: true
+    parameters:
+      content:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+            - Name: ztest_project-html-repo-host
+              ServiceInstanceName: ztest_project-html-repo-host
+              ServiceKeyName: ztest_project-html-repo-host-key
+              sap.cloud.service: employee.management
+            - Name: ztest_project-auth
+              ServiceInstanceName: ztest_project-auth
+              ServiceKeyName: ztest_project-auth-key
+              sap.cloud.service: employee.management
+              Authentication: OAuth2UserTokenExchange
+    build-parameters:
+      no-source: true
+  - name: ztest_project-ui-deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: ztest_project-html-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - dist/
+          name: employeeapp
+          target-path: resources/
+  - name: employeeapp
+    type: html5
+    path: .
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build
+      supported-platforms: []
+resources:
+  - name: ztest_project-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-name: ztest_project-destination-service
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        version: 0.0.1
+  - name: ztest_project-html-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+      service-keys:
+        - name: ztest_project-html-repo-host-key
+  - name: ztest_project-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+      service-keys:
+        - name: ztest_project-auth-key

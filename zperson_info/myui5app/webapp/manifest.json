@@ -1,0 +1,99 @@
+{
+    "_version": "1.60.0",
+    "sap.app": {
+        "id": "myui5app",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}"
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "dependencies": {
+            "minUI5Version": "1.136.2",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {}
+            }
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "myui5app.i18n.i18n"
+                }
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "myui5app.view",
+                "controlAggregation": "pages",
+                "controlId": "app"
+            },
+            "routes": [
+                {
+                    "name": "RouteEmployees",
+                    "pattern": "",
+                    "target": ["TargetEmployees"]
+                },
+                {
+                    "name": "RouteEmployeeDetail",
+                    "pattern": "employee/{employeeId}",
+                    "target": ["TargetEmployeeDetail"]
+                },
+                {
+                    "name": "RouteEmployeeCreate",
+                    "pattern": "employee/create",
+                    "target": ["TargetEmployeeCreate"]
+                },
+                {
+                    "name": "RouteApprovalTasks",
+                    "pattern": "approval",
+                    "target": ["TargetApprovalTasks"]
+                }
+            ],
+            "targets": {
+                "TargetEmployees": {
+                    "viewType": "XML",
+                    "viewId": "Employees",
+                    "viewName": "Employees"
+                },
+                "TargetEmployeeDetail": {
+                    "viewType": "XML",
+                    "viewId": "EmployeeDetail",
+                    "viewName": "EmployeeDetail"
+                },
+                "TargetEmployeeCreate": {
+                    "viewType": "XML",
+                    "viewId": "EmployeeCreate",
+                    "viewName": "EmployeeCreate"
+                },
+                "TargetApprovalTasks": {
+                    "viewType": "XML",
+                    "viewId": "ApprovalTasks",
+                    "viewName": "ApprovalTasks"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "myui5app.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "App"
+        }
+    }
+}

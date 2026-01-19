@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/xssec": "^4",
+    "@ui5/cli": "^4.0.38"
+  },
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "auth": "xsuaa"
+    }
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9"
+  }
+}

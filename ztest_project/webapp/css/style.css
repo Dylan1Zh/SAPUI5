@@ -1,0 +1,52 @@
+/* 应用全局样式 */
+.sapUiSizeCompact .sapMPanel .sapMPanelContent {
+    padding: 1rem;
+}
+
+.sapUiSizeCompact .sapMTable .sapMListTblRow {
+    height: 2.5rem;
+}
+
+/* 查询面板样式 */
+.searchPanel .sapMPanelContent {
+    background-color: #f7f7f7;
+}
+
+/* 表格工具栏样式 */
+.sapMTB {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* 表单样式 */
+.sapUiForm .sapMLabel {
+    font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .sapUiSizeCompact .sapMPanel .sapMPanelContent {
+        padding: 0.5rem;
+    }
+    
+    .sapMHBox .sapMInputBase {
+        width: 100% !important;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+    
+    .employee-info {
+        page-break-inside: avoid;
+        margin-bottom: 20pt;
+    }
+}

@@ -1,0 +1,48 @@
+<mvc:View controllerName="myui5app.controller.EmployeeDetail"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <Page id="EmployeeDetail" title="员工详细信息" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Panel headerText="基本信息" class="sapUiResponsiveMargin">
+                    <content>
+                        <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                            <form:content>
+                                <Label text="员工工号:"/>
+                                <Input value="{/currentEmployee/id}" editable="false"/>
+                                <Label text="姓名:"/>
+                                <Input value="{/currentEmployee/name}" required="true"/>
+                                <Label text="年龄:"/>
+                                <Input value="{/currentEmployee/age}" type="Number"/>
+                                <Label text="性别:"/>
+                                <Select selectedKey="{/currentEmployee/gender}">
+                                    <items>
+                                        <core:Item key="男" text="男"/>
+                                        <core:Item key="女" text="女"/>
+                                    </items>
+                                </Select>
+                                <Label text="部门:"/>
+                                <Input value="{/currentEmployee/department}"/>
+                                <Label text="职位:"/>
+                                <Input value="{/currentEmployee/position}"/>
+                                <Label text="电话:"/>
+                                <Input value="{/currentEmployee/phone}"/>
+                                <Label text="邮箱:"/>
+                                <Input value="{/currentEmployee/email}" type="Email"/>
+                                <Label text="地址:"/>
+                                <TextArea value="{/currentEmployee/address}" rows="3"/>
+                            </form:content>
+                        </form:SimpleForm>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button text="保存" press="onSave" type="Emphasized"/>
+                <Button text="取消" press="onCancel"/>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

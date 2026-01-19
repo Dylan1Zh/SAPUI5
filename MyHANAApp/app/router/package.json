@@ -1,0 +1,15 @@
+{
+  "name": "approuter",
+  "version": "1.0.0",
+  "description": "Application Router for MyHANAApp",
+  "dependencies": {
+    "@sap/approuter": "^16"
+  },
+  "engines": {
+    "node": "^20.0.0"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  },
+  "private": true
+}

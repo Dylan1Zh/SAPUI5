@@ -1,0 +1,15 @@
+{
+    "name": "zperson_info",
+    "scripts": {
+        "build": "..\\mbt.exe build --mtar zperson_info.mtar",
+        "build:workspaces": "npm run build --workspaces --if-present",
+        "deploy": "cf deploy mta_archives/zperson_info.mtar --retries 0",
+        "start:myui5app": "npm start --workspace myui5app"
+    },
+    "workspaces": [
+        "myui5app"
+    ],
+    "dependencies": {
+        "@ui5/cli": "^4.0.39"
+    }
+}

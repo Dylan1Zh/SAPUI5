@@ -1,0 +1,96 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "id": "com.sap.employee.management",
+        "type": "application",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "员工信息管理系统",
+        "description": "Employee Management System",
+        "dataSources": {
+            "mainService": {
+                "uri": "/",
+                "type": "JSON"
+            }
+        },
+        "sourceTemplate": {
+            "id": "@sap/ux-app-migrator:freestyle",
+            "version": "1.20.0",
+            "toolsId": "08b200b2-32b0-48eb-8918-c985468749da"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "sap-icon://employee"
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "dependencies": {
+            "minUI5Version": "1.60.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {}
+            }
+        },
+        "models": {
+            "": {
+                "dataSource": "mainService",
+                "type": "sap.ui.model.json.JSONModel"
+            },
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.sap.employee.management.i18n.i18n"
+                }
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "com.sap.employee.management.view",
+                "controlId": "app",
+                "controlAggregation": "pages"
+            },
+            "routes": [
+                {
+                    "pattern": "",
+                    "name": "main",
+                    "target": "main"
+                },
+                {
+                    "pattern": "employee/{employeeId}",
+                    "name": "employeeDetail",
+                    "target": "employeeDetail"
+                },
+                {
+                    "pattern": "employee/create",
+                    "name": "employeeCreate",
+                    "target": "employeeCreate"
+                }
+            ],
+            "targets": {
+                "main": {
+                    "viewId": "main",
+                    "viewName": "Main"
+                },
+                "employeeDetail": {
+                    "viewId": "employeeDetail",
+                    "viewName": "EmployeeDetail"
+                },
+                "employeeCreate": {
+                    "viewId": "employeeCreate",
+                    "viewName": "EmployeeCreate"
+                }
+            }
+        }
+    }
+}

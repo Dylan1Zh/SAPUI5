@@ -1,0 +1,49 @@
+<mvc:View controllerName="myui5app.controller.EmployeeCreate"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <Page id="EmployeeCreate" title="新增员工" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Panel headerText="员工信息录入" class="sapUiResponsiveMargin">
+                    <content>
+                        <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                            <form:content>
+                                <Label text="员工工号:" required="true"/>
+                                <Input value="{/newEmployee/id}" required="true" placeholder="请输入员工工号"/>
+                                <Label text="姓名:" required="true"/>
+                                <Input value="{/newEmployee/name}" required="true" placeholder="请输入姓名"/>
+                                <Label text="年龄:" required="true"/>
+                                <Input value="{/newEmployee/age}" type="Number" placeholder="请输入年龄"/>
+                                <Label text="性别:" required="true"/>
+                                <Select selectedKey="{/newEmployee/gender}">
+                                    <items>
+                                        <core:Item key="" text="请选择"/>
+                                        <core:Item key="男" text="男"/>
+                                        <core:Item key="女" text="女"/>
+                                    </items>
+                                </Select>
+                                <Label text="部门:"/>
+                                <Input value="{/newEmployee/department}" placeholder="请输入部门"/>
+                                <Label text="职位:"/>
+                                <Input value="{/newEmployee/position}" placeholder="请输入职位"/>
+                                <Label text="电话:"/>
+                                <Input value="{/newEmployee/phone}" placeholder="请输入手机号码"/>
+                                <Label text="邮箱:"/>
+                                <Input value="{/newEmployee/email}" type="Email" placeholder="请输入邮箱地址"/>
+                                <Label text="地址:"/>
+                                <TextArea value="{/newEmployee/address}" rows="3" placeholder="请输入地址"/>
+                            </form:content>
+                        </form:SimpleForm>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button text="保存" press="onSave" type="Emphasized"/>
+                <Button text="取消" press="onCancel"/>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

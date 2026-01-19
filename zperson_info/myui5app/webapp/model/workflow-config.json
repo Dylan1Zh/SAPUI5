@@ -1,0 +1,113 @@
+{
+  "workflowDefinition": {
+    "id": "employee_approval_workflow",
+    "name": "员工信息审批流程",
+    "description": "员工信息变更审批工作流",
+    "version": "1.0.0",
+    "startConditions": [
+      {
+        "messageType": "employee_change_request"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "manager_approval",
+        "name": "经理审批",
+        "type": "userTask",
+        "assignee": "manager",
+        "formKey": "employee_approval_form",
+        "properties": {
+          "priority": "medium",
+          "dueDate": "P3D"
+        }
+      },
+      {
+        "id": "hr_approval", 
+        "name": "人事审批",
+        "type": "userTask",
+        "assignee": "hr_department",
+        "formKey": "hr_approval_form",
+        "condition": "${manager_approval.decision == 'APPROVED'}",
+        "properties": {
+          "priority": "high",
+          "dueDate": "P2D"
+        }
+      },
+      {
+        "id": "update_employee",
+        "name": "更新员工信息",
+        "type": "serviceTask",
+        "implementation": "employee_service",
+        "condition": "${hr_approval.decision == 'APPROVED'}"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "approval_gateway",
+        "type": "exclusive",
+        "conditions": [
+          {
+            "condition": "${manager_approval.decision == 'REJECTED'}",
+            "target": "end_rejected"
+          },
+          {
+            "condition": "${hr_approval.decision == 'REJECTED'}",
+            "target": "end_rejected"
+          },
+          {
+            "default": true,
+            "target": "end_approved"
+          }
+        ]
+      }
+    ],
+    "endEvents": [
+      {
+        "id": "end_approved",
+        "name": "审批通过"
+      },
+      {
+        "id": "end_rejected", 
+        "name": "审批拒绝"
+      }
+    ]
+  },
+  "forms": [
+    {
+      "id": "employee_approval_form",
+      "name": "员工信息审批表单",
+      "fields": [
+        {
+          "id": "employeeName",
+          "label": "员工姓名",
+          "type": "text",
+          "readonly": true
+        },
+        {
+          "id": "requestType",
+          "label": "请求类型", 
+          "type": "text",
+          "readonly": true
+        },
+        {
+          "id": "changes",
+          "label": "变更内容",
+          "type": "textarea",
+          "readonly": true
+        },
+        {
+          "id": "decision",
+          "label": "审批决定",
+          "type": "radio",
+          "options": ["APPROVED", "REJECTED"],
+          "required": true
+        },
+        {
+          "id": "comments",
+          "label": "审批意见",
+          "type": "textarea"
+        }
+      ]
+    }
+  ]
+}

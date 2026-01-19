@@ -1,0 +1,73 @@
+<mvc:View
+    controllerName="com.sap.employee.management.controller.EmployeeDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    
+    <Page id="EmployeeDetail" title="员工详细信息" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Panel headerText="基本信息" class="sapUiResponsiveMargin">
+                    <content>
+                        <f:SimpleForm
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="3"
+                            labelSpanL="3"
+                            labelSpanM="3"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="4"
+                            emptySpanL="4"
+                            emptySpanM="4"
+                            emptySpanS="0"
+                            columnsXL="1"
+                            columnsL="1"
+                            columnsM="1"
+                            singleContainerFullSize="false">
+                            <f:content>
+                                <Label text="员工工号:"/>
+                                <Input id="detailEmployeeId" value="{/currentEmployee/id}" editable="false"/>
+                                
+                                <Label text="姓名:"/>
+                                <Input id="detailEmployeeName" value="{/currentEmployee/name}" required="true"/>
+                                
+                                <Label text="年龄:"/>
+                                <Input id="detailEmployeeAge" value="{/currentEmployee/age}" type="Number"/>
+                                
+                                <Label text="性别:"/>
+                                <Select id="detailEmployeeGender" selectedKey="{/currentEmployee/gender}">
+                                    <core:Item key="男" text="男"/>
+                                    <core:Item key="女" text="女"/>
+                                </Select>
+                                
+                                <Label text="部门:"/>
+                                <Input id="detailEmployeeDepartment" value="{/currentEmployee/department}"/>
+                                
+                                <Label text="职位:"/>
+                                <Input id="detailEmployeePosition" value="{/currentEmployee/position}"/>
+                                
+                                <Label text="电话:"/>
+                                <Input id="detailEmployeePhone" value="{/currentEmployee/phone}"/>
+                                
+                                <Label text="邮箱:"/>
+                                <Input id="detailEmployeeEmail" value="{/currentEmployee/email}" type="Email"/>
+                                
+                                <Label text="地址:"/>
+                                <TextArea id="detailEmployeeAddress" value="{/currentEmployee/address}" rows="3"/>
+                            </f:content>
+                        </f:SimpleForm>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button text="保存" press="onSave" type="Emphasized"/>
+                <Button text="取消" press="onCancel"/>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

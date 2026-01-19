@@ -1,0 +1,78 @@
+<mvc:View
+    controllerName="com.sap.employee.management.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <Page title="员工信息管理系统" showNavButton="false">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- 查询区域 -->
+                <Panel id="searchPanel" headerText="查询条件" expandable="true" expanded="true">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                <Label text="员工工号:" class="sapUiTinyMarginEnd"/>
+                                <Input id="searchId" value="{/searchCriteria/id}" width="200px" class="sapUiSmallMarginEnd"/>
+                                <Label text="姓名:" class="sapUiTinyMarginEnd"/>
+                                <Input id="searchName" value="{/searchCriteria/name}" width="200px" class="sapUiSmallMarginEnd"/>
+                                <Button text="查询" press="onSearch" type="Emphasized" class="sapUiTinyMarginEnd"/>
+                                <Button text="重置" press="onReset"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- 表格区域 -->
+                <Panel headerText="员工信息列表" class="sapUiMediumMarginTop">
+                    <content>
+                        <VBox>
+                            <!-- 工具栏 -->
+                            <Toolbar>
+                                <Button id="addBtn" text="新增" icon="sap-icon://add" press="onAdd" type="Emphasized"/>
+                                <Button id="deleteBtn" text="删除" icon="sap-icon://delete" press="onDelete" type="Reject"/>
+                                <Button id="printBtn" text="打印" icon="sap-icon://print" press="onPrint"/>
+                                <ToolbarSpacer/>
+                                <Text text="共 {/employees/length} 条记录"/>
+                            </Toolbar>
+
+                            <!-- 员工表格 -->
+                            <Table id="employeeTable" 
+                                   items="{path: '/filteredEmployees', sorter: {path: 'id'}}"
+                                   mode="MultiSelect"
+                                   growing="true"
+                                   growingThreshold="20">
+                                <columns>
+                                    <Column>
+                                        <Text text="员工工号"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="姓名"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="年龄"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="性别"/>
+                                    </Column>
+                                    <Column>
+                                        <Text text="部门"/>
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem press="onEmployeePress">
+                                        <Text text="{id}"/>
+                                        <Text text="{name}"/>
+                                        <Text text="{age}"/>
+                                        <Text text="{gender}"/>
+                                        <Text text="{department}"/>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

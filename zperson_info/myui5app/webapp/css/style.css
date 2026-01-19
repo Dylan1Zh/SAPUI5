@@ -1,0 +1,7 @@
+.sapUiSizeCompact .sapMPanel .sapMPanelContent {
+    padding: 1rem;
+}
+
+.sapUiSizeCompact .sapMTable .sapMListTblRow {
+    height: 2.5rem;
+}
